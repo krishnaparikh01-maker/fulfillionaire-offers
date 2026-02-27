@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fulfillionaire Founders — Your Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a1f0a;--bg2:#0f2b0f;
+    --gold:#c9a84c;--gl:#dfc06a;--gd:#8a7035;
+    --cream:#f5f0e0;
+    --gb:rgba(201,168,76,.25);--gbg:rgba(201,168,76,.04);
+    --r:14px;
+    --fd:'Cormorant Garamond',Georgia,serif;--fb:'Raleway',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:var(--fd);font-size:1.35rem;line-height:1.7;overflow-x:hidden;padding-bottom:68px}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes glow{0%,100%{text-shadow:0 0 16px rgba(201,168,76,.3)}50%{text-shadow:0 0 32px rgba(201,168,76,.5)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .r{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.r.v{opacity:1;transform:translateY(0)}
+  .jp-photo{width:100%;max-width:320px;border-radius:var(--r);display:block;margin:1.2rem auto 0;border:1px solid var(--gb);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+  .comm-photo-wrap{text-align:center;padding:1.2rem 1.5rem 1rem}
+  .comm-photo{width:100%;max-width:680px;border-radius:var(--r);display:block;margin:0 auto;border:1px solid var(--gb);box-shadow:0 6px 28px rgba(0,0,0,.35)}
+  .comm-caption{font-family:var(--fb);font-weight:400;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gd);margin-top:.8rem}
+  
+  .hero-offers{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto;gap:0 .7rem;max-width:680px;width:100%;margin-bottom:1.5rem;animation:fadeUp .6s ease both .5s}
+  .ho{background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);padding:1.1rem 1rem;text-align:center;cursor:pointer;transition:all .3s;text-decoration:none;display:grid;grid-row:span 7;grid-template-rows:subgrid;justify-items:center;align-items:center;row-gap:.2rem}
+  .ho:hover{border-color:rgba(201,168,76,.5);box-shadow:0 6px 24px rgba(0,0,0,.25);transform:translateY(-2px)}
+  .ho.featured{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.06)}
+  .ho-label{font-family:var(--fb);font-weight:600;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);margin-bottom:.3rem}
+  .ho-name{font-family:var(--fd);font-weight:600;font-size:1.35rem;color:var(--gold);margin-bottom:.2rem}
+  .ho-price{font-family:var(--fd);font-weight:600;font-size:1.75rem;color:var(--gl);line-height:1.1}
+  .ho-sub{font-family:var(--fd);font-size:.92rem;color:var(--gd);margin-top:.1rem}
+  .ho-desc{font-family:var(--fd);font-size:1.15rem;color:var(--cream);opacity:.55;margin-top:.4rem;line-height:1.4}
+  .ho-tag{font-family:var(--fb);font-weight:500;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:.5rem;display:inline-block;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);border-radius:100px;padding:.15rem .6rem}
+  .ho-cta{font-family:var(--fb);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:linear-gradient(135deg,var(--gold),var(--gl));margin-top:.6rem;display:inline-block;padding:.4rem 1rem;border:none;border-radius:100px;transition:all .3s;box-shadow:0 2px 8px rgba(201,168,76,.25)}
+  .ho:hover .ho-cta{box-shadow:0 4px 14px rgba(201,168,76,.4);transform:scale(1.02)}
+  @media(max-width:720px){.hero-offers{grid-template-columns:1fr;max-width:320px}}
+  .gd{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto;max-width:280px}
+  /* Gold bars ON the section boundaries — line sits at the edge, no gap */
+  .gold-bar{padding:0;text-align:center;line-height:0}
+  .gold-bar .gd{width:100%;max-width:100%;height:1px;background:linear-gradient(90deg,transparent 5%,var(--gold) 20%,var(--gl) 50%,var(--gold) 80%,transparent 95%)}
+
+  /* Sticky */
+  .sticky{position:fixed;bottom:0;left:0;right:0;z-index:100;background:linear-gradient(to top,var(--bg) 75%,transparent);padding:.7rem 1.5rem .9rem;display:flex;justify-content:center;align-items:center;gap:.8rem;transform:translateY(100%);opacity:0;transition:transform .3s,opacity .3s}
+  .sticky.show{transform:translateY(0);opacity:1}
+  .sticky .sp{font-family:var(--fd);font-weight:600;font-size:1.05rem;color:var(--gold)}
+  .sticky .so{color:var(--gd);font-size:.78rem;font-family:var(--fd)}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:.85rem 2.2rem;font-family:var(--fb);font-weight:600;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:var(--r);transition:all .3s;cursor:pointer;text-align:center}
+  .btn.pr{background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--bg);border:none;box-shadow:0 4px 16px rgba(201,168,76,.3)}
+  .btn.pr:hover{box-shadow:0 8px 28px rgba(201,168,76,.5);transform:translateY(-2px)}
+  .btn.sc{background:transparent;color:var(--gold);border:1px solid var(--gb)}
+  .btn.sc:hover{background:var(--gbg);border-color:rgba(201,168,76,.5);transform:translateY(-2px)}
+  .btn.sm{padding:.55rem 1.3rem;font-size:.82rem}
+  .btn.wh{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+  .btn.wh:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+
+  /* ===== HERO ===== */
+  .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;position:relative}
+  .hero::before{content:'';position:absolute;top:-35%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none}
+  .logo{width:100px;height:auto;margin-bottom:1.2rem;animation:fadeUp .6s ease both .1s;mix-blend-mode:lighten;border-radius:8px}
+  .h-t{font-family:var(--fd);font-weight:600;font-size:clamp(1.9rem,5.2vw,3rem);letter-spacing:.03em;color:var(--gold);line-height:1.15;margin-bottom:.8rem;animation:fadeUp .6s ease both .25s;text-align:center}
+  .h-s{font-family:var(--fd);font-weight:400;font-size:clamp(1.3rem,2.8vw,1.55rem);color:var(--cream);opacity:.65;max-width:580px;margin-bottom:1.5rem;animation:fadeUp .6s ease both .4s}
+  .h-pb{animation:fadeUp .6s ease both .5s;margin-bottom:.9rem}
+  .h-ps{font-family:var(--fd);font-weight:300;font-size:.9rem;color:var(--cream);opacity:.28;text-decoration:line-through}
+  .h-pm{font-family:var(--fd);font-weight:600;font-size:clamp(2.3rem,5.5vw,3.1rem);color:var(--gold);line-height:1.1}
+  .h-pp{font-family:var(--fd);font-weight:400;font-size:.85rem;color:var(--gd)}
+  .h-ctas{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s ease both .6s;margin-bottom:1.4rem}
+  .cd-w{animation:fadeUp .6s ease both .75s}
+  .cd-l{font-family:var(--fb);font-weight:500;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);margin-bottom:.4rem}
+  .cd{display:flex;gap:.7rem;justify-content:center;align-items:center}
+  .cd-n{font-family:var(--fd);font-weight:300;font-size:2rem;color:var(--gold);line-height:1;animation:glow 3s ease infinite}
+  .cd-t{font-family:var(--fb);font-weight:400;font-size:.45rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gd);margin-top:.2rem}
+  .cd-sep{font-family:var(--fd);font-weight:300;font-size:1rem;color:var(--gd);opacity:.3;padding-bottom:.4rem}
+
+  /* ===== SECTIONS ===== */
+  .sec{padding:3.5rem 1.5rem;position:relative}
+  .con{max-width:680px;margin:0 auto}
+  .st{font-family:var(--fd);font-weight:600;font-size:clamp(1.6rem,4vw,2.15rem);letter-spacing:.04em;color:var(--gold);text-align:center;margin-bottom:1.2rem}
+
+  /* ===== JP HOOK (minimal) ===== */
+  .hook{background:var(--bg);text-align:center;padding:2rem 1.5rem}
+  .hook-q{max-width:440px;margin:0 auto;padding:0;font-style:italic;color:var(--cream);opacity:.6;font-size:1.15rem;line-height:1.5}
+  .hook-q em{font-style:normal;color:var(--gl);font-weight:500}
+  .hook-q b{font-style:normal;color:var(--gold);font-weight:600;display:block;margin-top:.4rem;font-size:.9rem}
+
+  /* ===== THE OFFER (merged: deeper + pillars + masterclass) ===== */
+  .offer{background:var(--bg2)}
+
+  /* Top row: 3 pillars */
+  .prow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:1.5rem}
+  .pl{background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);padding:1.3rem 1.1rem;text-align:center;transition:box-shadow .3s,border-color .3s,transform .3s}
+  .pl:hover{box-shadow:0 6px 20px rgba(0,0,0,.2);border-color:rgba(201,168,76,.45);transform:translateY(-2px)}
+  .pl-lb{font-family:var(--fb);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);margin-bottom:.3rem}
+  .pl h3{font-family:var(--fd);font-weight:600;font-size:1.45rem;color:var(--gold);margin-bottom:.1rem}
+  .pl-v{font-family:var(--fb);font-weight:500;font-size:.88rem;letter-spacing:.08em;color:var(--gd);margin-bottom:.5rem}
+  .pl ul{list-style:none;text-align:left}
+  .pl ul li{padding:.3rem 0 .3rem .9rem;position:relative;color:var(--cream);opacity:.7;font-size:1.12rem;line-height:1.5}
+  .pl ul li::before{content:'\2022';position:absolute;left:0;color:var(--gold);opacity:.5}
+
+  /* Masterclass callout */
+  .mc-bar{
+    background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);
+    padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    flex-wrap:wrap;
+  }
+  .mc-left{flex:1;min-width:200px}
+  .mc-left h4{font-family:var(--fd);font-weight:600;font-size:1.4rem;color:var(--gold);margin-bottom:.1rem}
+  .mc-left p{color:var(--cream);opacity:.6;font-size:1.15rem;margin:0}
+  .mc-right{text-align:right}
+  .mc-date{font-family:var(--fd);font-weight:600;font-size:1.8rem;color:var(--gl)}
+
+  /* CTA strip */
+  .cta-strip{text-align:center;padding:2.5rem 1.5rem}
+
+  /* ===== POWDER MOUNTAIN ===== */
+  .pm{
+    position:relative;padding:5rem 1.5rem;text-align:center;overflow:hidden;
+    background:linear-gradient(160deg,#0b1a2b 0%,#15293f 25%,#1e3550 45%,#243d56 55%,#15293f 75%,#0b1a2b 100%);
+  }
+  .pm::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.035) 0%,transparent 55%),radial-gradient(ellipse at 70% 75%,rgba(201,168,76,.035) 0%,transparent 55%);pointer-events:none}
+  .pm-in{position:relative;z-index:1;max-width:620px;margin:0 auto}
+  .pm-badge{display:inline-block;font-family:var(--fb);font-weight:600;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:.3rem 1.1rem;margin-bottom:1.3rem;background:rgba(255,255,255,.05)}
+  .pm-t{font-family:var(--fd);font-weight:600;font-size:clamp(2.3rem,6vw,3.4rem);color:#fff;letter-spacing:.03em;line-height:1.1;margin-bottom:.3rem}
+  .pm-loc{font-family:var(--fb);font-weight:400;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.4rem}
+  .pm-date{font-family:var(--fd);font-weight:600;font-size:1.15rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1.5rem}
+
+  .pm-desc{font-family:var(--fd);font-size:1.35rem;color:rgba(255,255,255,.7);max-width:480px;margin:0 auto 2rem;line-height:1.6}
+
+  .pm-g{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:480px;margin:0 auto 1.8rem}
+  .pm-f{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:.8rem .9rem;transition:border-color .3s,background .3s}
+  .pm-f:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.055)}
+  .pm-f strong{color:#fff;font-size:1.2rem;display:block;margin-bottom:.05rem}
+  .pm-f p{color:rgba(255,255,255,.5);font-size:1.05rem;margin:0;line-height:1.45}
+
+  .pm-img{width:100%;max-width:500px;border-radius:var(--r);margin:0 auto 2rem;display:block;border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+  .pm-inc{font-family:var(--fb);font-weight:400;font-size:.78rem;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:1.5rem}
+  .pm-spots{display:inline-block;font-family:var(--fb);font-weight:700;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.35);border-radius:100px;padding:.3rem 1rem;margin-bottom:1.2rem;animation:pulse 2s ease infinite}
+  .pm-pb{margin-bottom:1.3rem}
+  .pm-pr{font-family:var(--fd);font-weight:600;font-size:3rem;color:#fff}
+  .pm-pa{font-family:var(--fd);font-size:1.08rem;color:rgba(255,255,255,.4);margin-top:.15rem}
+  .pm-dep{font-family:var(--fb);font-weight:500;font-size:.95rem;color:var(--gl);margin-top:.5rem}
+
+  /* ===== ADVISORY ===== */
+  .adv{background:var(--bg)}
+  .adv-c{max-width:440px;margin:0 auto;background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);padding:1.3rem 1.5rem;text-align:center}
+  .adv-c h3{font-family:var(--fd);font-weight:600;font-size:1.35rem;color:var(--gold);margin-bottom:.15rem}
+  .adv-c .as{font-family:var(--fd);font-size:.98rem;color:var(--cream);opacity:.45;margin-bottom:.6rem}
+  .adv-c p{color:var(--cream);opacity:.7;font-size:1rem;margin-bottom:.4rem}
+  .adv-sp{display:inline-block;font-family:var(--fb);font-weight:600;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:100px;padding:.2rem .65rem;animation:pulse 2s ease infinite}
+
+  /* ===== FINAL ===== */
+  .final{background:var(--bg2);text-align:center;padding:3rem 1.5rem 2rem;margin-top:-2px}
+  .final p{max-width:400px;margin:0 auto .4rem;color:var(--cream);opacity:.65;font-size:.92rem}
+  .final .fe{font-weight:500;color:var(--gl);font-style:italic;opacity:.8;font-size:.95rem}
+  .final .sig{font-family:var(--fd);font-weight:600;font-size:1rem;color:var(--gold);margin-top:1.5rem}
+  .foot{padding:1.5rem;text-align:center;background:var(--bg);border-top:1px solid rgba(201,168,76,.06)}
+  .foot p{font-family:var(--fb);font-size:.6rem;color:var(--gd);letter-spacing:.05em}
+
+  @media(max-width:720px){
+    .prow{grid-template-columns:1fr}
+    .pm-g{grid-template-columns:1fr}
+    .sec{padding:2.5rem 1.2rem}
+    .btn{min-width:100%}
+    .cd{gap:.5rem}.cd-n{font-size:1.3rem}
+    .h-ctas{flex-direction:column;align-items:center}.h-ctas .btn{min-width:250px}
+    .sticky{flex-direction:column;gap:.35rem;padding:.5rem 1rem .7rem}
+    .pm{padding:3.5rem 1.2rem}
+    .mc-bar{flex-direction:column;text-align:center}
+    .mc-right{text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img src="images/image1.png" alt="Fulfillionaire" class="logo">
+  <h1 class="h-t" style="text-align:center"><span style="white-space:nowrap">You Started Something Real.</span><br>Now We Build the Structure.</h1>
+  <p class="h-s">Three ways to continue — ongoing mastery, private immersion, or 1:1 advisory. Choose what matches your season.</p>
+  <div class="hero-offers">
+    <a href="#founders" class="ho featured">
+      <p class="ho-label">Invitation</p>
+      <p class="ho-name">Fulfillionaire Founders</p>
+      <p class="ho-price">$2,997</p>
+      <p class="ho-sub">or 3 x $999</p>
+      <p class="ho-desc">12 months of coaching, tools, and a founding cohort to master your relationship with money — with structure you actually follow.</p>
+      <span class="ho-tag">12 Months</span>
+      <span class="ho-cta">Claim Your Spot</span>
+    </a>
+    <a href="#retreat" class="ho">
+      <p class="ho-label">Experience</p>
+      <p class="ho-name">The Immersion Retreat</p>
+      <p class="ho-price">$10,000</p>
+      <p class="ho-sub">or 3 x $3,500 payment plan</p>
+      <p class="ho-desc">3 days with JP + Sam (and a special dinner session with Garrett Gunderson). Built for clarity, decisions, and momentum you can't get on Zoom.</p>
+      <span class="ho-tag">3 of 6 Spots Left</span>
+      <span class="ho-cta">Reserve Your Spot</span>
+    </a>
+    <a href="#advisory" class="ho">
+      <p class="ho-label">Exclusive</p>
+      <p class="ho-name">Private Advisory</p>
+      <p class="ho-price">$25,000</p>
+      <p class="ho-sub">Application only</p>
+      <p class="ho-desc">3 months of private wealth strategy with JP. Personalized plan, real numbers, direct access between sessions.</p>
+      <span class="ho-tag">2 Spots / Quarter</span>
+      <span class="ho-cta">Apply Now</span>
+    </a>
+  </div>
+</section>
+
+<!-- JP HOOK — 3 lines, that's it -->
+<section class="sec hook">
+  <div class="con r">
+    <p class="hook-q">
+      <em>Insight creates momentum. Structure creates transformation.</em> We built the structure to continue what this community started — where strategy, mindset, and community come together in real life.
+      <b>— JP</b>
+    </p>
+  </div>
+</section>
+
+<div class="comm-photo-wrap r">
+  <img src="images/image2.jpg" alt="Fulfillionaire Community" class="comm-photo">
+  <p class="comm-caption">The Fulfillionaire Community</p>
+</div>
+
+<div class="gold-bar"><div class="gd"></div></div>
+
+<!-- THE OFFER — Everything in one section -->
+<section class="sec offer" id="founders">
+  <div class="con">
+    <h2 class="st r">Founders Invitation</h2>
+
+    <!-- 3 Pillars -->
+    <div class="prow r">
+      <div class="pl">
+        <span class="pl-lb">Coaching</span>
+        <h3>Mastery Sessions</h3>
+        <p class="pl-v">$5,000 Value</p>
+        <ul>
+          <li>Money Mindset Mastery</li>
+          <li>Deal Flow Masterclasses</li>
+          <li>Wealth Wizard Drop-Ins</li>
+        </ul>
+      </div>
+      <div class="pl">
+        <span class="pl-lb">Toolkit</span>
+        <h3>Wealth Systems</h3>
+        <p class="pl-v">$5,000 Value</p>
+        <ul>
+          <li>Wealth Pyramid Mastery</li>
+          <li>Freedom Number</li>
+          <li>Money Game App</li>
+          <li>Mega Prompts</li>
+          <li>Audio Integrators</li>
+        </ul>
+      </div>
+      <div class="pl">
+        <span class="pl-lb">Community</span>
+        <h3>Founding Circle</h3>
+        <p class="pl-v">$5,000 Value</p>
+        <ul>
+          <li>Ongoing masterclasses</li>
+          <li>Founding cohort</li>
+          <li>Aligned network</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Masterclass — inline bar, not its own section -->
+    <div class="mc-bar r">
+      <div class="mc-left">
+        <h4>First Masterclass</h4>
+        <p>Sam's integration session — Wealth Pyramid, Freedom Number, Money Game. You leave with your real numbers.</p>
+      </div>
+      <div class="mc-right">
+        <div class="mc-date">Wednesday, March 11</div>
+        <div class="cd-w r" style="margin-top:1rem">
+          <p class="cd-l">First Call In</p>
+          <div class="cd">
+            <div><div class="cd-n" id="cd-d">00</div><div class="cd-t">Days</div></div>
+            <div class="cd-sep">:</div>
+            <div><div class="cd-n" id="cd-h">00</div><div class="cd-t">Hours</div></div>
+            <div class="cd-sep">:</div>
+            <div><div class="cd-n" id="cd-m">00</div><div class="cd-t">Min</div></div>
+            <div class="cd-sep">:</div>
+            <div><div class="cd-n" id="cd-s">00</div><div class="cd-t">Sec</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="r" style="text-align:center;margin-top:2rem">
+      <a href="https://buy.stripe.com/14AdR8gYJ2uP7YO0qw67S01" class="btn pr" target="_blank" rel="noopener">Claim Your Founding Spot — $2,997 or 3 x $999</a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-bar"><div class="gd"></div></div>
+
+<!-- POWDER MOUNTAIN -->
+<section class="pm" id="retreat">
+  <div class="pm-in r">
+    <span class="pm-badge">The Immersion Experience</span>
+    <h2 class="pm-t">Powder Mountain</h2>
+    <p class="pm-loc">Eden, Utah &bull; Private Ski Destination</p>
+    <p class="pm-date">March 19–22, 2026</p>
+
+    <p class="pm-desc">Some breakthroughs don't happen on a screen. This is a 3-day container for focus: your numbers, your strategy, your next moves — surrounded by the right people and zero noise.</p>
+
+    <img src="images/image3.jpg" alt="Powder Mountain" class="pm-img">
+
+    <div class="pm-g">
+      <div class="pm-f">
+        <strong>1:1 with JP & Sam</strong>
+        <p>Private coaching — your strategy, your numbers, your next move.</p>
+      </div>
+      <div class="pm-f">
+        <strong>Garrett Gunderson</strong>
+        <p>Bestselling author & wealth strategist joins us for an exclusive Saturday evening dinner session.</p>
+      </div>
+      <div class="pm-f">
+        <strong>Private Chef & Lodging</strong>
+        <p>Gourmet meals, full accommodations, world-class skiing.</p>
+      </div>
+      <div class="pm-f">
+        <strong>Founders Access</strong>
+        <p>12-month Fulfillionaire Founders built into the retreat package.</p>
+      </div>
+    </div>
+
+    <p class="pm-inc">Lodging, meals, skiing, coaching, and community — handled.</p>
+
+    <span class="pm-spots">3 of 6 Spots Remaining</span>
+
+    <div class="pm-pb">
+      <div class="pm-pr">$10,000</div>
+      <div class="pm-pa">or 3 x $3,500 payment plan</div>
+      <div class="pm-dep">$500 deposit holds your seat</div>
+    </div>
+
+    <a href="https://buy.stripe.com/9B67sK23P6L51Aqflq67S02" class="btn pr" style="min-width:260px;" target="_blank" rel="noopener">Reserve Your Retreat Spot</a>
+  </div>
+</section>
+
+<div class="gold-bar"><div class="gd"></div></div>
+
+<!-- ADVISORY -->
+<section class="sec adv" id="advisory">
+  <div class="con">
+    <div class="r" style="text-align:center">
+      <span style="display:inline-block;font-family:var(--fb);font-weight:600;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gb);border-radius:100px;padding:.3rem 1rem;margin-bottom:1.2rem">By Application Only</span>
+      <h2 class="st" style="margin-bottom:.3rem">Private 1:1 Advisory with JP</h2>
+      <p style="font-family:var(--fb);font-weight:400;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gd);margin-bottom:2rem">3 Months &bull; Bi-Monthly 90-Minute Sessions &bull; Custom Wealth Strategy</p>
+    </div>
+
+    <div class="r" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;max-width:640px;margin:0 auto 2rem">
+      <div>
+        <img src="images/image4.jpg" alt="JP in session" style="width:100%;border-radius:var(--r);border:1px solid var(--gb);box-shadow:0 6px 24px rgba(0,0,0,.3)">
+      </div>
+      <div>
+        <p style="color:var(--cream);opacity:.8;font-size:1.35rem;margin-bottom:1.2rem">For the person who doesn't want to figure it out alone. JP works directly with you to build a personalized wealth strategy — your numbers, your goals, your timeline.</p>
+        <p style="color:var(--cream);opacity:.65;font-size:1.2rem">Every session is tailored. Every deliverable is built around your life.</p>
+      </div>
+    </div>
+
+    <div class="r" style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:480px;margin:0 auto 2rem">
+      <div style="background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);padding:.9rem 1rem">
+        <strong style="color:var(--gl);font-size:1.2rem;display:block;margin-bottom:.25rem">Strategic Roadmap</strong>
+        <p style="color:var(--cream);opacity:.55;font-size:1.1rem;margin:0">A custom wealth plan built across your 3-month engagement.</p>
+      </div>
+      <div style="background:var(--gbg);border:1px solid var(--gb);border-radius:var(--r);padding:.9rem 1rem">
+        <strong style="color:var(--gl);font-size:1.2rem;display:block;margin-bottom:.25rem">Direct Access</strong>
+        <p style="color:var(--cream);opacity:.55;font-size:1.1rem;margin:0">Private channel to JP between sessions for real-time guidance.</p>
+      </div>
+    </div>
+
+    <div class="r" style="text-align:center">
+      <p style="font-family:var(--fb);font-size:.85rem;color:var(--gl);margin-bottom:1rem">By application only — 1 of 2 spots left this quarter</p>
+      <a href="https://forms.gle/erLhRB1QDmCr542P6" class="btn pr" style="min-width:260px" target="_blank" rel="noopener">Apply for Private Advisory</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><p>True Wealth. Fully Lived.&trade;</p></footer>
+
+<!-- STICKY -->
+<div class="sticky" id="stickyBar">
+  <a href="https://buy.stripe.com/14AdR8gYJ2uP7YO0qw67S01" class="btn pr sm" target="_blank" rel="noopener">Founders — $2,997</a><a href="https://buy.stripe.com/9B67sK23P6L51Aqflq67S02" class="btn pr sm" target="_blank" rel="noopener">Retreat — $10K</a>
+</div>
+
+<script>
+const DL=new Date('2026-03-11T18:00:00Z'); /* Wednesday March 11, 6pm UTC */
+function tick(){
+  const d=DL-new Date();if(d<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(i=>document.getElementById(i).textContent='00');return}
+  document.getElementById('cd-d').textContent=String(Math.floor(d/864e5)).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor((d%864e5)/36e5)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor((d%36e5)/6e4)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor((d%6e4)/1e3)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target)}})},{threshold:.1,rootMargin:'0px 0px -25px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+new IntersectionObserver(e=>{e.forEach(el=>{el.isIntersecting?document.getElementById('stickyBar').classList.remove('show'):document.getElementById('stickyBar').classList.add('show')})},{threshold:0}).observe(document.getElementById('top'));
+</script>
+
+</body>
+</html>
